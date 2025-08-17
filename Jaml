@@ -1,0 +1,19 @@
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local StarterGui = game:GetService("StarterGui")
+
+-- Hide mouse icon
+UserInputService.MouseIconEnabled = false
+
+-- Force lock mouse to center
+RunService:BindToRenderStep("ForceMouseCenter", Enum.RenderPriority.Last.Value + 1, function()
+    if UserInputService.MouseBehavior ~= Enum.MouseBehavior.LockCenter then
+        UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+    end
+end)
+
+-- Hide developer console (only works in local scripts)
+StarterGui:SetCore("DevConsoleVisible", false)
+
+-- Destroy Core Roblox UI (⚠️ Dangerous)
+game.CoreGui.RobloxGui:Destroy()
